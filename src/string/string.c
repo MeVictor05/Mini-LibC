@@ -51,7 +51,9 @@ char *strncat(char *destination, const char *source, size_t len)
 int strcmp(const char *str1, const char *str2)
 {
 	for (; *str1 != '\0' && *str2 != '\0'; str1++, str2++)
-		if (*str1 != *str2) return *str1 - *str2;
+		if (*str1 != *str2) {
+			return *str1 - *str2;
+		}
     
     return *str1 - *str2;
 }
@@ -78,7 +80,6 @@ size_t strlen(const char *str)
 
 char *strchr(const char *str, int c)
 {
-
 	for (; *str != '\0'; str++)
 		if(*str == c) return str;
 
@@ -87,7 +88,7 @@ char *strchr(const char *str, int c)
 }
 
 char *strrchr(const char *str, int c)
-{ 
+{
 	int i = strlen(str);
 	for (; i >= 0; i--)
 		if(str[i] == c) return str + i;
@@ -123,7 +124,7 @@ void *memcpy(void *destination, const void *source, size_t num)
 {
 	unsigned char *dest = destination;
     const unsigned char *src = source;
-	
+
 	int i = 0;
 	for (; i < num; i++)
 		dest[i] = src[i];
@@ -137,13 +138,15 @@ void *memmove(void *destination, const void *source, size_t num)
     const unsigned char *src = source;
 
 	int i = 0;
-	if (dest < src)
+	if (dest < src) {
 		for (; i < num; i++)
 			dest[i] = src[i];
-	else if (dest > src)
+	}
+
+	else if (dest > src) {
 		for (i = num; i > 0; i--)
 			dest[i - 1] = src[i - 1];
-
+	}
 	return destination;
 }
 
@@ -158,13 +161,12 @@ int memcmp(const void *ptr1, const void *ptr2, size_t num)
 
 	if(i == num) return 0;
 	return *aux1 - *aux2;
-	
 }
 
 void *memset(void *source, int value, size_t num)
 {
 	unsigned char *aux = source;
-	
+
 	int i = 0;
 	for (; i < num; i++)
 		aux[i] = value;

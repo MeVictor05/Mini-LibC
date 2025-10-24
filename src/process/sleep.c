@@ -7,7 +7,7 @@ unsigned int sleep(unsigned int sec)
 {
     const struct timespec dur = {sec, 0};
     int a = nanosleep(&dur, NULL);
-    if(a < 0) {
+    if (a < 0) {
         errno -a;
         return -1;
     }

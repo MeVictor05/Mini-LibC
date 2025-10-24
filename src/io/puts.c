@@ -7,7 +7,7 @@
 int puts(char *str)
 {
     int a = syscall(__NR_write, 1 , str, strlen(str));
-    if(a < 0) {
+    if (a < 0) {
         errno -a;
         return -1;
     }

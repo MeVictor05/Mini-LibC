@@ -9,7 +9,7 @@
 
 void *malloc(size_t size)
 {
-	int static initialized = 0;
+	static int initialized = 0;
 	if (!initialized) {
 		mem_list_init();
 		initialized = 1;
@@ -46,15 +46,15 @@ void free(void *ptr)
 	item->next = NULL;
 	item->prev = NULL;
 
-	int aux = item->len;
-	void *aux1 = item->start;
 	munmap(item->start, item->len);
-	return munmap(item, sizeof(struct mem_list));
+	munmap(item, sizeof(struct mem_list));
 }
 
 void *realloc(void *ptr, size_t size)
 {
-	if (ptr == NULL) return malloc(size);
+	if (ptr == NULL) {
+		return malloc(size);
+	}
     if (size == 0) {
         free(ptr);
         return NULL;
