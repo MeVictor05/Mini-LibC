@@ -7,6 +7,10 @@
 
 int stat(const char *restrict path, struct stat *restrict buf)
 {
+	if (open(path, NULL) < 0) {
+		return -1;
+	}
+	close(path, NULL);
 	long a = syscall(__NR_stat, path, buf);
 	if(a < 0) {
 		errno -a;
