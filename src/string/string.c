@@ -54,7 +54,7 @@ int strcmp(const char *str1, const char *str2)
 		if (*str1 != *str2) {
 			return *str1 - *str2;
 		}
-    
+
     return *str1 - *str2;
 }
 
@@ -141,9 +141,7 @@ void *memmove(void *destination, const void *source, size_t num)
 	if (dest < src) {
 		for (; i < num; i++)
 			dest[i] = src[i];
-	}
-
-	else if (dest > src) {
+	} else if (dest > src) {
 		for (i = num; i > 0; i--)
 			dest[i - 1] = src[i - 1];
 	}
@@ -159,7 +157,7 @@ int memcmp(const void *ptr1, const void *ptr2, size_t num)
 	for (; *aux1 != '\0' && *aux2 != '\0' && i < num; aux1++, aux2++, i++)
 		if (*aux1 != *aux2) return *aux1 - *aux2;
 
-	if(i == num) return 0;
+	if (i == num) return 0;
 	return *aux1 - *aux2;
 }
 

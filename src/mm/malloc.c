@@ -59,7 +59,7 @@ void *realloc(void *ptr, size_t size)
         free(ptr);
         return NULL;
     }
-	
+
 	void *prt_aux = malloc(size);
 	if (prt_aux == NULL) return NULL;
 
