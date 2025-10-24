@@ -7,6 +7,10 @@
 
 int stat(const char *restrict path, struct stat *restrict buf)
 {
-	/* TODO: Implement stat(). */
-	return -1;
+	long a = syscall(__NR_stat, path, buf);
+	if(a < 0) {
+		errno -a;
+		return -1;
+	}
+	return a;
 }

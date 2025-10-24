@@ -6,6 +6,10 @@
 
 off_t lseek(int fd, off_t offset, int whence)
 {
-	/* TODO: Implement lseek(). */
-	return -1;
+	off_t a = syscall(__NR_lseek, fd, offset, whence);
+	if (a < 0) {
+		errno = -a;
+		return -1;
+	}
+	return a;
 }

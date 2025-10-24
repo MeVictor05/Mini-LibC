@@ -7,6 +7,10 @@
 
 int close(int fd)
 {
-	/* TODO: Implement close(). */
-	return -1;
+	int a = syscall(__NR_close, fd);
+	if (a < 0) {
+		errno = -a;
+		return -1;
+	}
+	return a;
 }

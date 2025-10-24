@@ -7,6 +7,16 @@
 
 int open(const char *filename, int flags, ...)
 {
-	/* TODO: Implement open system call. */
-	return -1;
+	int a;
+	if (flags & O_CREAT)
+        a = syscall(__NR_open, filename, flags, 0644);
+	else
+		a = syscall(__NR_open, filename, flags);
+
+	if(a < 0) {
+		errno = -a;
+		return -1;
+	}
+
+	return a;
 }
