@@ -81,9 +81,9 @@ size_t strlen(const char *str)
 char *strchr(const char *str, int c)
 {
 	for (; *str != '\0'; str++)
-		if(*str == c) return str;
+		if(*str == c) return (char *)str;
 
-	if (c == '\0') return str;
+	if (c == '\0') return (char *)str;
 	return NULL;
 }
 
@@ -91,7 +91,7 @@ char *strrchr(const char *str, int c)
 {
 	int i = strlen(str);
 	for (; i >= 0; i--)
-		if(str[i] == c) return str + i;
+		if(str[i] == c) return (char *)str + i;
 
 	return NULL;
 }
@@ -101,7 +101,7 @@ char *strstr(const char *haystack, const char *needle)
 	if (*needle == '\0') return (char *)haystack;
 
 	for (; *haystack != '\0'; haystack++)
-		if(strncmp(haystack, needle, strlen(needle)) == 0) return haystack;
+		if(strncmp(haystack, needle, strlen(needle)) == 0) return (char *)haystack;
 
 	return NULL;
 }
@@ -115,7 +115,7 @@ char *strrstr(const char *haystack, const char *needle)
 	if (hay_sz < needle_sz) return NULL;
 
 	for (int i = hay_sz - needle_sz; i >= 0; i--)
-		if(strncmp(haystack + i, needle, strlen(needle)) == 0) return haystack + i;
+		if(strncmp(haystack + i, needle, strlen(needle)) == 0) return (char *)haystack + i;
 
 	return NULL;
 }
@@ -125,7 +125,7 @@ void *memcpy(void *destination, const void *source, size_t num)
 	unsigned char *dest = destination;
     const unsigned char *src = source;
 
-	int i = 0;
+	size_t i = 0;
 	for (; i < num; i++)
 		dest[i] = src[i];
 
@@ -137,7 +137,7 @@ void *memmove(void *destination, const void *source, size_t num)
 	unsigned char *dest = destination;
     const unsigned char *src = source;
 
-	int i = 0;
+	size_t i = 0;
 	if (dest < src) {
 		for (; i < num; i++)
 			dest[i] = src[i];
@@ -165,7 +165,7 @@ void *memset(void *source, int value, size_t num)
 {
 	unsigned char *aux = source;
 
-	int i = 0;
+	size_t i = 0;
 	for (; i < num; i++)
 		aux[i] = value;
 

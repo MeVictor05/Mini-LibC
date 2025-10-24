@@ -8,7 +8,7 @@ int fstat(int fd, struct stat *st)
 {
 	long a = syscall(__NR_fstat, fd, st);
 	if(a < 0) {
-		errno -a;
+		errno = -a;
 		return -1;
 	}
 	return a;

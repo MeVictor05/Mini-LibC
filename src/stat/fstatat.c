@@ -42,12 +42,20 @@ struct statx {
 
 int fstatat_statx(int fd, const char *restrict path, struct stat *restrict st, int flag)
 {
-	/* TODO: Implement fstatat_statx(). Use statx and makedev above. */
-	return -1;
+	long a = syscall(__NR_newfstatat, fd, path, st, flag);
+	if (a < 0) {
+		errno = -a;
+		return -1;
+	}
+	return a;
 }
 
 int fstatat(int fd, const char *restrict path, struct stat *restrict st, int flag)
 {
-	/* TODO: Implement fstatat(). Use fstatat_statx(). */
-	return -1;
+	long a = fstatat_statx(fd, path, st, flag);
+	if (a < 0) {
+		errno = -a;
+		return -1;
+	}
+	return a;
 }
